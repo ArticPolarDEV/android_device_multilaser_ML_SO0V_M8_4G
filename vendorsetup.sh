@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+export OF_MAINTAINER=ArticPolarDEV
 export FOX_AB_DEVICE=1
 add_lunch_combo omni_ML_SO0V_M8_4G-user
 add_lunch_combo omni_ML_SO0V_M8_4G-userdebug
