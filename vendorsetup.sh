@@ -17,6 +17,10 @@ export FOX_USE_TAR_BINARY=0
 export FOX_USE_XZ_UTILS=0
 export FOX_USE_LZMA_COMPRESSION=0
 export FOX_VIRTUAL_AB_DEVICE=1
+export FOX_REMOVE_BASH=1
+export FOX_REMOVE_ZIP=1
+export FOX_REMOVE_AAPT=1
+export FOX_DELETE_MAGISK_ADDON=1
 
 add_lunch_combo omni_ML_SO0V_M8_4G-user
 add_lunch_combo omni_ML_SO0V_M8_4G-userdebug
