@@ -22,6 +22,10 @@ export FOX_REMOVE_ZIP=1
 export FOX_REMOVE_AAPT=1
 export FOX_DELETE_MAGISK_ADDON=1
 
+# A boot.img passou do limite em ~2 MB. EXTREME tambem ativa o DRASTIC
+# e remove fontes extras da interface. E experimental: testar antes de usar.
+export FOX_EXTREME_SIZE_REDUCTION=1
+
 export OF_DISABLE_EXTRA_ZIP_TOOLS=1
 export FOX_USE_SED_BINARY=0
 export FOX_USE_GREP_BINARY=0
