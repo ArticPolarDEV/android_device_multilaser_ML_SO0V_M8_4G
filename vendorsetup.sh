@@ -31,6 +31,9 @@ export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 export OF_NO_ADDITIONAL_MIUI_PROPS_CHECK=1
 export OF_NO_MIUI_PATCH_WARNING=1
 
+export FOX_DRASTIC_SIZE_REDUCTION=1
+export FOX_DELETE_INITD_ADDON=1
+
 add_lunch_combo omni_ML_SO0V_M8_4G-user
 add_lunch_combo omni_ML_SO0V_M8_4G-userdebug
 add_lunch_combo omni_ML_SO0V_M8_4G-eng
