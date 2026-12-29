@@ -113,6 +113,12 @@ TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 150
 
+TW_EXCLUDE_APEX := true
+TW_EXCLUDE_PYTHON := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_NANO := true
+TW_EXCLUDE_LPTW := true
+
 # OrangeFox Recovery Configuration
 OF_USE_MAGISKBOOT := 0
 OF_USE_MAGISKBOOT_FOR_ALL_PATCHES := 0
