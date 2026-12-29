@@ -29,10 +29,11 @@ export OF_NO_ADDITIONAL_MIUI_PROPS_CHECK=1
 export OF_NO_MIUI_PATCH_WARNING=1
 
 # Variáveis de UI e comportamento (precisam estar aqui, com export)
-export OF_SCREEN_H=1280
-export OF_STATUS_H=48
-export OF_STATUS_INDENT_LEFT=32
-export OF_STATUS_INDENT_RIGHT=32
+export OF_SCREEN_H=1728
+export OF_STATUS_H=80
+export OF_STATUS_INDENT_LEFT=48
+export OF_STATUS_INDENT_RIGHT=48
+export OF_CLOCK_POS=1
 export OF_HIDE_NOTCH=1
 export OF_ALLOW_DISABLE_NAVBAR=0
 export OF_FLASHLIGHT_ENABLE=0
