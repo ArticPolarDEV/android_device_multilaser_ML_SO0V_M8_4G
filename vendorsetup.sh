@@ -7,6 +7,16 @@
 
 export OF_MAINTAINER=ArticPolarDEV
 export FOX_AB_DEVICE=1
+export FOX_VANILLA_BUILD=1
+export FOX_DELETE_AROMAFM=1
+export FOX_ENABLE_APP_MANAGER=0
+export FOX_USE_BASH_SHELL=0
+export FOX_USE_ZIP_BINARY=0
+export FOX_USE_NANO_EDITOR=0
+export FOX_USE_TAR_BINARY=0
+export FOX_USE_XZ_UTILS=0
+export FOX_USE_LZMA_COMPRESSION=0
+
 add_lunch_combo omni_ML_SO0V_M8_4G-user
 add_lunch_combo omni_ML_SO0V_M8_4G-userdebug
 add_lunch_combo omni_ML_SO0V_M8_4G-eng
