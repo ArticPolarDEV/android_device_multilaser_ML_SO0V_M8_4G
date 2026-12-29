@@ -1,12 +1,6 @@
-#
-# Copyright (C) 2026 The Android Open Source Project
-# Copyright (C) 2026 SebaUbuntu's TWRP device tree generator
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-
 export OF_MAINTAINER=ArticPolarDEV
 export FOX_AB_DEVICE=1
+export FOX_VIRTUAL_AB_DEVICE=0
 export FOX_VANILLA_BUILD=1
 export FOX_DELETE_AROMAFM=1
 export FOX_ENABLE_APP_MANAGER=0
@@ -16,17 +10,13 @@ export FOX_USE_NANO_EDITOR=0
 export FOX_USE_TAR_BINARY=0
 export FOX_USE_XZ_UTILS=0
 export FOX_USE_LZMA_COMPRESSION=0
-export FOX_VIRTUAL_AB_DEVICE=1
 export FOX_REMOVE_BASH=1
 export FOX_REMOVE_ZIP=1
 export FOX_REMOVE_AAPT=1
 export FOX_DELETE_MAGISK_ADDON=1
-
-# A boot.img passou do limite em ~2 MB. EXTREME tambem ativa o DRASTIC
-# e remove fontes extras da interface. E experimental: testar antes de usar.
 export FOX_EXTREME_SIZE_REDUCTION=1
-
-# Remove idiomas extras para abrir espaco no ramdisk
+export FOX_DRASTIC_SIZE_REDUCTION=1
+export FOX_DELETE_INITD_ADDON=1
 export FOX_LOCAL_CALLBACK_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fox_callback.sh"
 
 export OF_DISABLE_EXTRA_ZIP_TOOLS=1
@@ -38,8 +28,18 @@ export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 export OF_NO_ADDITIONAL_MIUI_PROPS_CHECK=1
 export OF_NO_MIUI_PATCH_WARNING=1
 
-export FOX_DRASTIC_SIZE_REDUCTION=1
-export FOX_DELETE_INITD_ADDON=1
+# Variáveis de UI e comportamento (precisam estar aqui, com export)
+export OF_SCREEN_H=1280
+export OF_STATUS_H=48
+export OF_STATUS_INDENT_LEFT=32
+export OF_STATUS_INDENT_RIGHT=32
+export OF_HIDE_NOTCH=1
+export OF_ALLOW_DISABLE_NAVBAR=0
+export OF_FLASHLIGHT_ENABLE=0
+export OF_USE_MAGISKBOOT=0
+export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=0
+export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
+export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
 
 add_lunch_combo omni_ML_SO0V_M8_4G-user
 add_lunch_combo omni_ML_SO0V_M8_4G-userdebug
