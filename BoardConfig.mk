@@ -126,7 +126,6 @@ TW_EXCLUDE_NANO := true
 TW_EXCLUDE_LPTW := true
 
 TW_EXCLUDE_TZDATA := true
-TW_EXCLUDE_ENCRYPTED_BACKUPS := true
 
 # OrangeFox Recovery Configuration
 OF_USE_MAGISKBOOT := 0
