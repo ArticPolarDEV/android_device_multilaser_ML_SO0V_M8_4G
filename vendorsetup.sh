@@ -26,6 +26,9 @@ export FOX_DELETE_MAGISK_ADDON=1
 # e remove fontes extras da interface. E experimental: testar antes de usar.
 export FOX_EXTREME_SIZE_REDUCTION=1
 
+# Remove idiomas extras para abrir espaco no ramdisk
+export FOX_LOCAL_CALLBACK_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fox_callback.sh"
+
 export OF_DISABLE_EXTRA_ZIP_TOOLS=1
 export FOX_USE_SED_BINARY=0
 export FOX_USE_GREP_BINARY=0
