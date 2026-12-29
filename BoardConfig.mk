@@ -99,9 +99,9 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 
-# Hack: prevent anti rollback
-PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := 2099-12-31
+# Mesmo patch da boot de fabrica: esta imagem tambem inicia o Android
+PLATFORM_SECURITY_PATCH := 2025-12-01
+VENDOR_SECURITY_PATCH := 2025-12-01
 PLATFORM_VERSION := 16.1.0
 
 # TWRP Configuration
