@@ -3,10 +3,11 @@
 [ "$2" = "--first-call" ] || exit 0
 R="$1"
 
-# A boot tem 32 MB: kernel+dtb+header deixam ~16,3 MB para o ramdisk. A medida
-# abaixo sai um pouco MAIOR que a final (o OrangeFox ainda compacta e remove
-# arquivos depois), por isso o teto daqui e 16,5 MB.
-BUDGET=16500000
+# A boot tem 32 MB: kernel+dtb+header deixam ~16,8 MB para o ramdisk. A medida
+# abaixo tende a sair um pouco MAIOR que a final (o OrangeFox ainda compacta e
+# remove arquivos depois).
+BUDGET=16800000
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 tamanho() { (cd "$R" && find . | LC_ALL=C sort | cpio -o -H newc 2>/dev/null | gzip -9 | wc -c); }
 
 # Apaga uma biblioteca somente se nenhum outro arquivo citar o nome dela
@@ -29,6 +30,23 @@ limpa_libs() {
     ! -name 'en.xml' ! -name 'pt_BR.xml' ! -name 'pt_PT.xml' -delete
 limpa_libs
 atual=$(tamanho); echo "fox_callback: ramdisk estimado $atual / $BUDGET"
+
+# A libsqlite (usada pelo keystore2) puxa ~1,8 MB de ICU so para ordenar texto.
+# Troca por um substituto vazio, somente se ele cobrir todos os simbolos usados.
+if [ "$atual" -gt $BUDGET ] && [ -f "$R/system/lib64/libandroidicu.so" ] && [ -f "$R/system/lib64/libsqlite.so" ]; then
+    stub="$AQUI/stub/libandroidicu_stub.so"
+    faltam=$(comm -23 \
+        <(readelf --dyn-syms -W "$R/system/lib64/libsqlite.so" | awk '$7=="UND" && $8 ~ /_android/ {sub(/@.*/,"",$8); print $8}' | LC_ALL=C sort -u) \
+        <(readelf --dyn-syms -W "$stub" | awk '$7!="UND" && $8 ~ /_android/ {print $8}' | LC_ALL=C sort -u))
+    if [ -z "$faltam" ]; then
+        echo "fox_callback: trocando ICU por substituto minimo"
+        cp "$stub" "$R/system/lib64/libandroidicu.so"
+        limpa_libs
+        atual=$(tamanho); echo "fox_callback: ramdisk estimado $atual / $BUDGET"
+    else
+        echo "fox_callback: substituto ICU incompleto, mantendo a original. Faltam: $faltam"
+    fi
+fi
 
 if [ "$atual" -gt $BUDGET ]; then
     echo "fox_callback: removendo update_engine_sideload (sem OTA por sideload)"
