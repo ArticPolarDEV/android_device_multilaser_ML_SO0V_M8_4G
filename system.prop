@@ -1,0 +1,4 @@
+ro.hardware.gatekeeper=trustkernel
+ro.vendor.mtk_trustkernel_tee_support=1
+ro.crypto.volume.filenames_mode=aes-256-cts
+keymaster_ver=4.1
